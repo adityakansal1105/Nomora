@@ -1,0 +1,13 @@
+# Node/Backend
+backend/node_modules/
+backend/.env
+
+# Python/RAG
+rag/__pycache__/
+rag/**/*.pyc
+rag/.env
+rag/outputs/
+
+# IDE
+.vscode/
+.DS_Store

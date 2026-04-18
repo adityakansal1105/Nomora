@@ -1,0 +1,109 @@
+{
+  "company_name": "wd",
+  "manufacturer_name": "wd",
+  "regulatory_scope": [
+    "EU GMP"
+  ],
+  "licenses": [],
+  "products": [],
+  "batches": [
+    {
+      "batch_id": "BATCH-001",
+      "product_name": "",
+      "manufacturing_date": "2026-01-01",
+      "process_steps": [
+        "Dispensing",
+        "Blister Packing"
+      ],
+      "approval_status": "Released",
+      "distributor": "Demo Distributor",
+      "dispatch_details": "Demo Dispatch",
+      "sale_date": "2026-02-01",
+      "invoice_id": "INV-001",
+      "customer_type": "Retail"
+    }
+  ],
+  "quality_records": [
+    {
+      "batch_id": "BATCH-001",
+      "test_parameters": [
+        "Assay",
+        "Dissolution",
+        "Uniformity"
+      ],
+      "test_results": [
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "approval_status": "Approved",
+      "coa_reference": "COA-001"
+    }
+  ],
+  "raw_materials_and_vendors": [
+    {
+      "supplier_name": "Demo Supplier",
+      "approval_status": "Approved",
+      "specifications": [
+        "Spec 1",
+        "Spec 2"
+      ]
+    }
+  ],
+  "equipment_records": [
+    {
+      "equipment_id": "EQ-001",
+      "last_calibration_date": "2026-01-01",
+      "next_due_date": "2027-01-01",
+      "maintenance_status": "Active"
+    }
+  ],
+  "deviations_and_capa": [
+    {
+      "issue": "Demo Issue",
+      "root_cause": "Demo Cause",
+      "corrective_action": "Demo Action",
+      "closure_status": "Closed"
+    }
+  ],
+  "inspection_records": [
+    {
+      "inspection_date": "",
+      "inspector_name": "Demo Inspector",
+      "inspection_observation": "Demo Observation",
+      "compliance_status": "compliant"
+    }
+  ],
+  "storage_records": [
+    {
+      "product_name": "",
+      "batch_id": "BATCH-001",
+      "storage_temperature": "25 C",
+      "storage_temperature_range": "20-25 C",
+      "monitoring_system": "Digital with Alerts",
+      "temperature_logs": [
+        "24 C",
+        "25 C"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-001",
+      "document_version": "v1.0",
+      "record_changes": [
+        "Initial release"
+      ]
+    }
+  ],
+  "audit_trail_logs": [
+    {
+      "user_id": "admin",
+      "action": "Demo action",
+      "timestamp": "2026-01-01T12:00:00",
+      "record_changes": [
+        "Demo change"
+      ]
+    }
+  ]
+}

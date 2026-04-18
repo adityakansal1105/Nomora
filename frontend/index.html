@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomora — AI Compliance Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notif">
+  <div class="notification-icon"></div>
+  <div id="notif-text">Analysis complete!</div>
+</div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ════════ PAGE: LANDING ════════ -->
+<div id="page-landing" class="page active">
+  <nav class="landing-nav">
+    <div class="landing-logo">nomora</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-ghost btn-sm" onclick="openAuthModal('login')">Login</button>
+      <button class="btn btn-primary btn-sm" id="auth-nav-btn" onclick="openAuthModal('signup')">Sign Up</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <h1>Compliance Intelligence<br>for <span class="grad">Pharma Manufacturers</span></h1>
+    <p class="hero-sub">Nomora is an AI-powered compliance intelligence system for pharmaceutical manufacturers. Detect regulatory risks across CDSCO, GMP, NPPA & SLA frameworks — powered by a real RAG pipeline.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="navigate('setup')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start Analysis
+      </button>
+    </div>
+  </div>
+  <div class="features-section">
+    <div class="features-title">Everything you need to stay <span style="background:var(--grad-primary);-webkit-background-clip:text;">compliant</span></div>
+    <p class="features-sub">Three core pillars powering pharma compliance management</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-title">CDSCO / GMP / NPPA / SLA</div>
+        <p class="feature-desc">Automatically evaluates your manufacturing data against Indian pharma regulatory frameworks — licenses, batch records, quality control, pricing, storage and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">RAG Risk Scoring</div>
+        <p class="feature-desc">Our RAG pipeline matches your company evidence against extracted regulatory requirements. Every score, issue, and recommendation is grounded in actual regulation text.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-title">AI Compliance Copilot</div>
+        <p class="feature-desc">Ask natural language questions about your compliance posture. The copilot answers from your actual analysis data — no hallucinations, all grounded responses.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="landing-footer"></footer>
+</div>
+
+<!-- ════════ PAGE: SETUP ════════ -->
+<div id="page-setup" class="page" style="background:var(--bg-900)">
+  <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center">
+    <div class="setup-wrap fade-in">
+      <button class="btn btn-ghost btn-sm" onclick="navigate('landing')" style="margin-bottom:24px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back
+      </button>
+      <div class="stepper" id="setup-stepper">
+        <div class="step active" id="stp-1"><div class="step-circle">1</div><div class="step-line"></div></div>
+        <div class="step" id="stp-2"><div class="step-circle">2</div><div class="step-line"></div></div>
+        <div class="step" id="stp-3"><div class="step-circle">3</div></div>
+      </div>
+      <div class="setup-title">Company Profile</div>
+      <p class="setup-subtitle">Basic information about your pharmaceutical manufacturing company</p>
+      <div class="form-group">
+        <label>Company / Manufacturer Name *</label>
+        <input type="text" id="company-name" placeholder="e.g. MedSure Formulations Pvt Ltd" value="">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Industry</label>
+          <select id="company-industry">
+            <option>Pharmaceutical Manufacturing</option>
+            <option>API Manufacturing</option>
+            <option>Nutraceuticals</option>
+            <option>Medical Devices</option>
+            <option>Veterinary Pharma</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>State / Region</label>
+          <select id="company-region">
+            <option>Maharashtra, India</option>
+            <option>Delhi, India</option>
+            <option>Haryana, India</option>
+            <option>Gujarat, India</option>
+            <option>Telangana, India</option>
+            <option>Karnataka, India</option>
+            <option>UP, India</option>
+            <option>Other, India</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Primary Regulatory Scope</label>
+        <select id="company-primary-compliance">
+          <option>All (CDSCO + GMP + NPPA + SLA)</option>
+          <option>CDSCO (Central Drug Authority)</option>
+          <option>GMP (Storage)</option>
+          <option>SLA (Licence)</option>
+          <option>NPPA (Pricing)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>License Number (Manufacturing)</label>
+        <input type="text" id="license-number" placeholder="e.g. MH-MFG-2024-1187" value="">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>License Issue Date</label>
+          <input type="date" id="license-issue-date" value="2024-02-14">
+        </div>
+        <div class="form-group">
+          <label>License Expiry Date</label>
+          <input type="date" id="license-expiry-date" value="2027-02-13">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Issuing Authority</label>
+        <input type="text" id="issuing-authority" placeholder="e.g. Maharashtra FDA" value="">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="goToForm()">
+        Continue to Data Profile
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: FORM (3 STEPS) ════════ -->
+<div id="page-form" class="page" style="background:var(--bg-900)">
+  <div style="padding:8px 24px 0;background:var(--bg-800);border-bottom:1px solid var(--border)">
+    <div style="max-width:720px;margin:0 auto;padding:16px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:13px;color:var(--text-muted)">Compliance Data · Step <span id="form-step-num">1</span> of 3</span>
+        <span style="font-size:13px;color:var(--accent-blue);font-weight:600" id="form-pct">33%</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="form-progress" style="width:33%"></div></div>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:32px 24px">
+    <div style="max-width:720px;width:100%" class="fade-in">
+
+      <!-- STEP 1: Products & Batches -->
+      <div class="form-step active" id="fs-1">
+        <div class="section-title">Products & Batch Records</div>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:20px">Tell us about your products and manufacturing batch status — used to assess GMP and CDSCO compliance.</p>
+
+        <div class="form-group">
+          <label>Primary Product Name</label>
+          <input type="text" id="product-name" placeholder="e.g. Paracetamol 500 Tablet" value="">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Formulation Type</label>
+            <select id="formulation-type">
+              <option>Tablet</option>
+              <option>Capsule</option>
+              <option>Suspension</option>
+              <option>Injection</option>
+              <option>Cream / Ointment</option>
+              <option>Syrup</option>
+              <option>Powder</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dosage Strength</label>
+            <input type="text" id="dosage-strength" placeholder="e.g. 500 mg" value="">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>MRP (₹)</label>
+            <input type="number" id="mrp" placeholder="e.g. 24.50" step="0.01" value="">
+          </div>
+          <div class="form-group">
+            <label>NPPA Ceiling Price (₹)</label>
+            <input type="number" id="nppa-ceiling" placeholder="e.g. 23.00" step="0.01" value="">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Batch Release Status</label>
+          <select id="batch-status">
+            <option value="Released">Released — batch is approved and dispatched</option>
+            <option value="Quarantine">Quarantine — batch held for investigation</option>
+            <option value="Rejected">Rejected — batch failed QC tests</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quality Control (QC) Result</label>
+          <select id="qc-result">
+            <option value="All Pass">All tests passed (Assay, Dissolution, Uniformity, Microbial)</option>
+            <option value="Some Fail">Some tests failed</option>
+            <option value="Not Done">QC not yet performed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Batch Manufacturing Process Steps</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Dispensing" checked> Dispensing</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Granulation"> Granulation</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Compression"> Compression</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Blending"> Blending</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Filling"> Filling</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Blister Packing" checked> Blister Packing</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Sterilization"> Sterilization</label>
+            <label class="checkbox-item"><input type="checkbox" class="process-step" value="Final Packing"> Final Packing</label>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="navigate('setup')" style="margin-top:12px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back
+        </button>
+      </div>
+
+      <!-- STEP 2: Vendors, Equipment & CAPA -->
+      <div class="form-step" id="fs-2">
+        <div class="section-title">Vendors, Equipment & Deviations</div>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:20px">Vendor qualification, equipment calibration and deviation management — critical for GMP compliance.</p>
+
+        <div class="form-group">
+          <label>Vendor / Supplier Qualification Status</label>
+          <select id="vendor-status">
+            <option value="All Approved">All vendors are approved with full specifications</option>
+            <option value="Some Pending">Some vendors are under review or missing specs</option>
+            <option value="None Approved">No vendor qualification has been completed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Equipment Calibration Status</label>
+          <select id="equipment-status">
+            <option value="All Current">All equipment calibrated and in-date</option>
+            <option value="Some Overdue">Some equipment calibration is overdue</option>
+            <option value="All Overdue">All equipment calibration is overdue / not done</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Open Deviations / CAPA Status</label>
+          <select id="capa-status">
+            <option value="All Closed">All deviations are closed with documented CAPA</option>
+            <option value="Some Open">Some deviations remain open or in progress</option>
+            <option value="All Open">All deviations are open / not documented</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Storage Monitoring System</label>
+          <select id="storage-monitoring">
+            <option value="Digital with Alerts">Digital logger with SMS / alert system</option>
+            <option value="Digital No Alerts">Digital logger only (no alerts)</option>
+            <option value="Manual">Manual temperature monitoring</option>
+            <option value="None">No monitoring system in place</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Storage Temperature Compliance</label>
+          <select id="storage-temp-status">
+            <option value="Within Range">All products stored within specified temperature range</option>
+            <option value="Some Excursion">Temperature excursions recorded for some products</option>
+            <option value="Not Monitored">Temperature not systematically monitored</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STEP 3: Audit, Inspection & Distribution -->
+      <div class="form-step" id="fs-3">
+        <div class="section-title">Audit, Inspection & Distribution</div>
+        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:20px">Inspection records, distribution traceability and document control — key for SLA and CDSCO.</p>
+
+        <div class="form-group">
+          <label>Last Regulatory Inspection Result</label>
+          <select id="inspection-status">
+            <option value="compliant">Compliant — no observations</option>
+            <option value="minor observations">Minor observations only</option>
+            <option value="conditional">Conditional / Partially compliant</option>
+            <option value="non-compliant">Non-compliant / Major observations</option>
+            <option value="None">No inspection conducted yet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Last Inspection Date</label>
+          <input type="date" id="inspection-date" value="">
+        </div>
+
+        <div class="form-group">
+          <label>Distribution Traceability</label>
+          <select id="distribution-status">
+            <option value="Full">Full traceability — distributor, dispatch details, invoice on all released batches</option>
+            <option value="Partial">Partial — some released batches lack dispatch / invoice records</option>
+            <option value="None">No distribution records maintained</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Document Control (SOPs, versions)</label>
+          <select id="document-control">
+            <option value="Full">All documents version-controlled with IDs</option>
+            <option value="Partial">Some documents lack version or ID tracking</option>
+            <option value="None">No formal document control system</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Audit Trail / Data Integrity Logs</label>
+          <select id="audit-trail">
+            <option value="Full">Complete audit trail with user, action, timestamp and change records</option>
+            <option value="Partial">Partial — some fields missing from logs</option>
+            <option value="None">No electronic audit trail maintained</option>
+          </select>
+        </div>
+
+        <div class="card" style="background:var(--bg-600);margin-top:20px">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">Ready to Analyze</div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8" id="review-summary">
+            Your data will be analyzed against CDSCO, GMP, NPPA and SLA frameworks using the RAG pipeline.
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div style="display:flex;gap:12px;margin-top:28px">
+        <button class="btn btn-ghost" id="form-back-btn" onclick="formPrev()" style="display:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back
+        </button>
+        <button class="btn btn-primary" id="form-next-btn" onclick="formNext()" style="flex:1;justify-content:center;padding:13px">
+          Next Section
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: LOADING ════════ -->
+<div id="page-loading" class="page">
+  <div class="loading-card fade-in">
+    <div class="loader-ring"></div>
+    <h2 style="font-size:20px;margin-bottom:8px">Running Compliance Analysis</h2>
+    <p style="color:var(--text-secondary);font-size:14px">RAG pipeline is processing your data against CDSCO, GMP, NPPA & SLA regulations</p>
+    <div class="loading-steps">
+      <div class="loading-step active" id="ls-1"><div class="step-dot"></div>Extracting regulatory requirements…</div>
+      <div class="loading-step" id="ls-2"><div class="step-dot"></div>Matching company evidence to rules…</div>
+      <div class="loading-step" id="ls-3"><div class="step-dot"></div>Scoring compliance risks…</div>
+      <div class="loading-step" id="ls-4"><div class="step-dot"></div>Generating recommendations…</div>
+      <div class="loading-step" id="ls-5"><div class="step-dot"></div>Building your compliance report…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: DASHBOARD ════════ -->
+<div id="page-dashboard" class="page">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-name">nomora</div>
+      <div class="sidebar-logo-sub">Compliance Intelligence</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Core</div>
+      <div class="nav-item active" onclick="switchPage('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="switchPage('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Reports
+      </div>
+      <div class="nav-item" onclick="switchPage('playground')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Risk Playground
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div onclick="prefillForm()" class="nav-item" style="margin-bottom:8px;border:1px solid var(--border-md);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Modify Details
+      </div>
+      <div class="sidebar-company">
+        <div class="company-avatar" id="company-avatar">NM</div>
+        <div>
+          <div class="company-name" id="sidebar-company-name">Company</div>
+          <div class="company-plan" id="sidebar-region">India · Pharma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main-content" id="main-dashboard">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hamburger" onclick="openSidebar()"><span></span><span></span><span></span></div>
+        <div class="topbar-title">Dashboard</div>
+        <select id="reg-switcher" onchange="switchRegulatoryBody(this.value)" style="padding:4px 8px; font-size:12px; width:auto; height:auto; margin-left:12px; background:var(--bg-700);">
+          <option value="All">All</option>
+          <option value="FDA">SLA(Licence)</option>
+          <option value="CDSCO">CDSCO(Central Authority)</option>
+          <option value="WHO">NPPA (Pricing)</option>
+          <option value="EU GMP">GMP( Storage)</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm" id="lang-btn" onclick="toggleLanguage()" title="Toggle Language" style="margin-right:4px">🌐 हिंदी</button>
+        <button class="btn btn-primary btn-sm" onclick="showSummaryModal()" style="margin-right: 8px;">Generate Summary</button>
+        <button class="btn btn-ghost btn-sm" onclick="switchPage('reports')">Export Report</button>
+        <div class="avatar" id="top-avatar" onclick="switchPage('profile')" style="cursor:pointer;" title="View Profile">NM</div>
+      </div>
+    </div>
+    <div class="dashboard-content fade-in">
+      <!-- Score + Risk Row -->
+      <div class="dashboard-grid-main">
+        <div class="score-card" style="grid-column:span 1">
+          <div class="score-label">Compliance Score</div>
+          <div class="score-num" id="score-display">—</div>
+          <div style="margin-top:14px" id="body-scores-container"></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px;font-size:11px;padding:5px 10px;" onclick="toggleWhyScore()">Why this score? ▾</button>
+          <div id="why-score-panel" style="display:none;margin-top:10px;background:var(--bg-500);border-radius:var(--radius-sm);padding:12px;"></div>
+        </div>
+        <div class="risk-card" style="background:var(--risk-high-bg);border-color:var(--risk-high-border)">
+          <div style="font-size:12px;color:var(--risk-high);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Non-Compliant</div>
+          <div class="risk-count" style="color:var(--risk-high)" id="high-count">—</div>
+          <div class="risk-type" style="color:var(--risk-high);opacity:0.7">Critical Issues</div>
+        </div>
+        <div class="risk-card" style="background:var(--risk-med-bg);border-color:var(--risk-med-border)">
+          <div style="font-size:12px;color:var(--risk-med);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Partial</div>
+          <div class="risk-count" style="color:var(--risk-med)" id="med-count">—</div>
+          <div class="risk-type" style="color:var(--risk-med);opacity:0.7">Incomplete</div>
+        </div>
+        <div class="risk-card" style="background:var(--risk-low-bg);border-color:var(--risk-low-border)">
+          <div style="font-size:12px;color:var(--risk-low);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Low Risk</div>
+          <div class="risk-count" style="color:var(--risk-low)" id="low-count">—</div>
+          <div class="risk-type" style="color:var(--risk-low);opacity:0.7">Insufficient Data</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">
+            Compliance by Framework
+            <span class="badge badge-info" id="chart-badge">CDSCO · GMP · NPPA · SLA</span>
+          </div>
+          <div class="chart-wrap"><canvas id="pie-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">
+            Risk Distribution
+            <span style="font-size:12px;color:var(--text-muted);font-weight:400">By Domain</span>
+          </div>
+          <div class="chart-wrap"><canvas id="bar-chart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- RAG Chatbot -->
+      <div class="rag-chat">
+        <div class="rag-header">
+          <div class="report-feed-title">RAG Compliance Copilot</div>
+          <div style="font-size:12px;color:var(--text-muted)">Ask anything about your compliance risks, issues, or fixes</div>
+        </div>
+        <div class="rag-messages" id="chat-box">
+          <div class="chat-message bot">
+            👋 Hey! I'm your pharma compliance AI copilot.<br>
+            I'm grounded in your actual analysis data. Try quick actions below.
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--border);flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" style="font-size:11px;" onclick="quickChat('Why am I non-compliant?')">Non-compliant?</button>
+          <button class="btn btn-ghost btn-sm" style="font-size:11px;" onclick="quickChat('What are the top 3 risks?')">Top 3 risks</button>
+          <button class="btn btn-ghost btn-sm" style="font-size:11px;" onclick="quickChat('How do I fix compliance fast?')">Quick Fix Mode</button>
+        </div>
+        <div class="rag-input">
+          <input type="text" id="chat-input" placeholder="Ask something about your compliance..." onkeypress="if(event.key==='Enter') sendMessage()"/>
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+
+      <!-- AI Insights Card -->
+      <div class="chart-card" style="margin-top:20px">
+        <div class="chart-title">
+          🤖 Smart Insights
+          <span style="font-size:12px;color:var(--text-muted);font-weight:400">LLM-enhanced analysis</span>
+        </div>
+        <div id="ai-insights-content" style="font-size:13px;color:var(--text-secondary);line-height:1.7;min-height:60px">
+          <span style="color:var(--text-muted)">Run an analysis to see Smart Insights.</span>
+        </div>
+      </div>
+
+      <!-- Risk Radar (CEWS) Card -->
+      <div class="chart-card" style="margin-top:20px">
+        <div class="chart-title">
+          🔮 Risk Radar
+          <span style="font-size:12px;color:var(--text-muted);font-weight:400">FutureShield Early Warning</span>
+        </div>
+        <div id="risk-radar-content" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="color:var(--text-muted);font-size:13px">Run analysis to predict upcoming risks.</div>
+        </div>
+      </div>
+
+      <!-- Compare Frameworks Card -->
+      <div class="chart-card" style="margin-top:20px">
+        <div class="chart-title">
+          📊 Compare Frameworks
+          <span style="font-size:12px;color:var(--text-muted);font-weight:400">CDSCO · FDA · WHO · EU GMP</span>
+        </div>
+        <div id="compare-card-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
+          <div style="color:var(--text-muted);font-size:13px;grid-column:span 4">Run analysis to compare frameworks.</div>
+        </div>
+      </div>
+
+      <!-- Issues Feed -->
+      <div class="report-feed" style="margin-top:20px">
+        <div class="report-feed-header">
+          <div class="report-feed-title">Compliance Issues</div>
+          <div class="tab-bar" style="margin-bottom:0">
+            <div class="tab active" onclick="filterIssues('all',this)">All</div>
+            <div class="tab" onclick="filterIssues('high',this)">Critical</div>
+            <div class="tab" onclick="filterIssues('medium',this)">Partial</div>
+            <div class="tab" onclick="filterIssues('low',this)">Low</div>
+          </div>
+        </div>
+        <div class="report-items" id="report-items">
+          <div style="padding:32px;text-align:center;color:var(--text-muted);font-size:14px">Run an analysis to see compliance issues here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: REPORTS ════════ -->
+<div id="page-reports" class="page">
+  <div class="sidebar" id="sidebar-rep">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-name">nomora</div>
+      <div class="sidebar-logo-sub">Compliance Intelligence</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Core</div>
+      <div class="nav-item" onclick="switchPage('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item active" onclick="switchPage('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Reports
+      </div>
+      <div class="nav-item" onclick="switchPage('playground')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Risk Playground
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div onclick="prefillForm()" class="nav-item" style="margin-bottom:8px;border:1px solid var(--border-md);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Modify Details
+      </div>
+      <div class="sidebar-company">
+        <div class="company-avatar" id="rep-avatar">NM</div>
+        <div>
+          <div class="company-name" id="rep-company-name">Company</div>
+          <div class="company-plan">India · Pharma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hamburger" onclick="openSidebar('sidebar-rep')"><span></span><span></span><span></span></div>
+        <div class="topbar-title">Compliance Report</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </button>
+        <div class="avatar" id="rep-top-avatar">NM</div>
+      </div>
+    </div>
+    <div class="reports-content fade-in">
+      <div class="report-preview">
+        <div class="report-header-band">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px">
+            <div>
+              <div style="font-size:12px;opacity:0.7;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px">Compliance Report · Pharma Manufacturing</div>
+              <div class="report-company" id="report-company-name">Company Name</div>
+              <div class="report-meta" id="report-meta">Generated: — · CDSCO / GMP / NPPA / SLA · India</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:48px;font-weight:800;font-family:'Syne',sans-serif;color:#fff;line-height:1" id="report-score-big">—</div>
+              <div style="font-size:12px;opacity:0.8;margin-top:2px">Compliance Score</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap" id="report-badges"></div>
+        </div>
+        <div class="report-body">
+          <div class="report-section">
+            <div class="report-section-title">Executive Summary</div>
+            <p id="exec-summary" style="font-size:14px;color:var(--text-secondary);line-height:1.8">Run an analysis to generate the executive summary.</p>
+          </div>
+          <div class="report-section">
+            <div class="report-section-title">Priority Remediation Actions</div>
+            <div id="report-fix-items">
+              <div style="color:var(--text-muted);font-size:14px">Run an analysis to see recommended actions.</div>
+            </div>
+          </div>
+          <div class="report-section">
+            <div class="report-section-title">Compliance Score by Regulatory Body</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px" id="body-score-grid">
+              <div style="background:var(--bg-600);border-radius:var(--radius-md);padding:16px;text-align:center;color:var(--text-muted)">Run analysis to see scores</div>
+            </div>
+          </div>
+          <div style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:center;">
+            <!-- <button class="btn btn-primary btn-lg" onclick="generateActionPlan()">⚡ Fix My Compliance</button> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<!-- SUMMARY MODAL -->
+<div id="summary-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+  <div class="card card-glass" style="max-width:600px;width:90%;max-height:90vh;overflow-y:auto;background:var(--bg-800);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;">AI Compliance Summary</h3>
+      <button onclick="document.getElementById('summary-modal').style.display='none'" style="background:none;border:none;color:white;cursor:pointer;font-size:20px;">&times;</button>
+    </div>
+    <div id="summary-content" style="font-size:14px;color:var(--text-secondary);line-height:1.6;">
+      Generating...
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: PROFILE ════════ -->
+<div id="page-profile" class="page" style="background:var(--bg-900);flex-direction:column;">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="btn btn-ghost btn-sm" onclick="switchPage('dashboard')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Dashboard
+      </button>
+      <div class="topbar-title">Company Profile</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary btn-sm" onclick="prefillForm()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Modify Details
+      </button>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:28px;max-width:700px;width:100%;margin:0 auto;">
+    <div id="profile-content" class="fade-in">
+      <div style="padding:32px;text-align:center;color:var(--text-muted)">Run an analysis to populate your profile.</div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+  <div class="card" style="max-width:400px;width:90%;background:var(--bg-800);border-color:var(--border-md);padding:0;border-radius:var(--radius-xl);overflow:hidden;">
+    <div style="display:flex;border-bottom:1px solid var(--border);">
+      <button id="auth-tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button id="auth-tab-signup" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+      <button onclick="closeAuthModal()" style="margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;padding:0 16px;font-size:18px;">&times;</button>
+    </div>
+    <!-- LOGIN -->
+    <div id="auth-login-panel" style="padding:24px;">
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px;">Welcome back</div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="your-username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div id="login-error" style="color:var(--risk-high);font-size:12px;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doLogin()">Login</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted)">No account? <a href="#" onclick="switchAuthTab('signup')" style="color:var(--accent-blue)">Sign up</a></div>
+    </div>
+    <!-- SIGNUP -->
+    <div id="auth-signup-panel" style="padding:24px;display:none;">
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px;">Create account</div>
+      <div class="form-group">
+        <label>Username *</label>
+        <input type="text" id="signup-username" placeholder="your-username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" id="signup-password" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label>Company Name (optional)</label>
+        <input type="text" id="signup-company" placeholder="e.g. MedSure Pharma">
+      </div>
+      <div id="signup-error" style="color:var(--risk-high);font-size:12px;margin-bottom:8px;"></div>
+      <div id="signup-success" style="color:var(--risk-low);font-size:12px;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACTION PLAN MODAL -->
+<div id="action-plan-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1001;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+  <div class="card" style="max-width:620px;width:90%;max-height:88vh;overflow-y:auto;background:var(--bg-800);border-color:var(--border-md);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;">⚡ Fix My Compliance</h3>
+      <button onclick="document.getElementById('action-plan-modal').style.display='none'" style="background:none;border:none;color:white;cursor:pointer;font-size:20px;">&times;</button>
+    </div>
+    <div id="action-plan-content" style="font-size:14px;color:var(--text-secondary);line-height:1.7;">Generating...</div>
+  </div>
+</div>
+
+<!-- ════════ PAGE: RISK PLAYGROUND ════════ -->
+<div id="page-playground" class="page">
+  <div class="sidebar" id="sidebar-play">
+    <div class="sidebar-header">nomora</div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Core</div>
+      <div class="nav-item" onclick="switchPage('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="switchPage('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Reports
+      </div>
+      <div class="nav-item active" onclick="switchPage('playground')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Risk Playground
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div onclick="prefillForm()" class="nav-item" style="margin-bottom:8px;border:1px solid var(--border-md);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Modify Details
+      </div>
+      <div class="sidebar-company">
+        <div class="company-avatar" id="play-avatar">NM</div>
+        <div>
+          <div class="company-name" id="play-company-name">Company</div>
+          <div class="company-plan" id="play-region">India · Pharma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hamburger" onclick="openSidebar('sidebar-play')"><span></span><span></span><span></span></div>
+        <div class="topbar-title">Risk Playground</div>
+      </div>
+    </div>
+    <div class="dashboard-content fade-in" style="max-width:800px;margin:auto;">
+      <div class="chart-card">
+        <div class="chart-title">
+          🎮 Interactive Simulator
+          <span style="font-size:12px;color:var(--text-muted);font-weight:400">Simulated Score: <strong id="sim-score-display" style="color:var(--accent-blue)">—</strong></span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Toggle issues as “fixed” to see score impact. Temporary simulation only.</p>
+        <div id="playground-issues"><p style="color:var(--text-muted);font-size:13px">Run an analysis to use the playground.</p></div>
+      </div>
+      <div class="chart-card" style="margin-top:20px">
+        <div class="chart-title">📈 Simulation History</div>
+        <div style="position:relative;height:250px"><canvas id="trend-chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

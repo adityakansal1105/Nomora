@@ -1,0 +1,12 @@
+{
+  "company_data_source": "C:\\Users\\ADi\\OneDrive\\Documents\\Desktop\\temp\\final\\rag\\data\\company_samples\\company_data.json",
+  "reference_date": "2026-04-17",
+  "total_requirements": 0,
+  "status_counts": {
+    "compliant": 0,
+    "partial": 0,
+    "non_compliant": 0,
+    "insufficient_data": 0
+  },
+  "assessments": []
+}

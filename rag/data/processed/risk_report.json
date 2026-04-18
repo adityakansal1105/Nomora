@@ -1,0 +1,16 @@
+{
+  "company_data_source": "C:\\Users\\ADi\\OneDrive\\Documents\\Desktop\\temp\\final\\rag\\data\\company_samples\\company_data.json",
+  "total_requirements": 0,
+  "overall_risk_score": 0.0,
+  "overall_risk_band": "Low",
+  "status_counts": {
+    "compliant": 0,
+    "partial": 0,
+    "non_compliant": 0,
+    "insufficient_data": 0
+  },
+  "risk_by_regulatory_body": {},
+  "risk_by_domain": {},
+  "top_risk_drivers": [],
+  "requirement_scores": []
+}
